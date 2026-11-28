@@ -1,0 +1,16 @@
+Reproducción del Excel de la tercera entrega (CEZ_Entregable3_Excel_Auditable.xlsx)
+
+Fuentes en ../datos_fuente:
+- power_year.json: archivo de datos de la gráfica de futuros de Energy-Charts (fuente EEX, precio de
+  liquidación). Coincide exactamente con Proyecto-CA0308/data_raw/futuros_DE_historico.csv.
+- spot_2023.json a spot_2026.json: API de Energy-Charts (day-ahead DE-LU; Bundesnetzagentur | SMARD.de).
+- cnb_2022.txt, cnb_2023.txt: fixings del ČNB. cnb_repo_history.txt: historial de la repo del ČNB.
+- cal23.csv, fx.csv, spot_daily.csv, frontyear.csv: series preparadas por prep2.py.
+
+Pasos:
+1. python -I prep2.py <carpeta con las fuentes> <carpeta de salida>
+2. python -I build_excel.py <carpeta con los csv> <Excel de la entrega 2: proyecto/promt/cez_entregable2_excel_auditable_final.xlsx> <salida.xlsx>
+3. recalc.ps1 -Path <salida.xlsx> -FigDir <carpeta de figuras>   (requiere Microsoft Excel; recalcula, guarda,
+   exporta los gráficos como PNG y lista los controles)
+4. verify.py: recálculo independiente en Python de primas, pagos y caja (contraste con el Excel).
+5. export_sheets.ps1: exporta hojas a PDF para revisar el formato.

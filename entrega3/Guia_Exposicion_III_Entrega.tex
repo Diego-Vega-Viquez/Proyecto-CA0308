@@ -1,0 +1,153 @@
+\documentclass[10pt,letterpaper]{article}
+% Compilador: XeLaTeX
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\usepackage{csquotes}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\setlist{itemsep=0pt,topsep=1pt,leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize ČEZ, a. s. · Guía de exposición · Entregable 3 (CA0308)}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.2ex}{0.6ex}
+\newcommand{\diap}[1]{\par\smallskip\textbf{#1}\par}
+\newcommand{\decir}{\textit{Qué decir}}
+\newcommand{\saber}{\textit{Qué saber}}
+\newcommand{\paso}[1]{\par\smallskip\textit{#1}\par}
+
+\begin{document}
+
+{\Large\bfseries Guía de exposición: Entregable 3 (ČEZ)}\par
+{\small Impacto posterior e informe final · Decisión: 23-feb-2022 · 15 minutos de exposición y 5 de preguntas · Reparto de diapositivas, tiempos y puntos clave}
+
+\medskip
+\begin{tabularx}{\textwidth}{@{}llX r@{}}
+\toprule
+Persona & Diapositivas & Tema & Tiempo\\
+\midrule
+Diego & 1--4 & Portada, la decisión de febrero, datos y método, qué ocurrió & 4 min\\
+Andrey & 5--8 & Episodios de estrés, desempeño de las estrategias, vencimiento de 2023 y caja & 6 min\\
+Anthonny & 9--12 & Qué hizo ČEZ, comparación, ¿rentable?, ¿correcta? y recomendación & 5 min\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\fbox{\parbox{0.97\textwidth}{\textbf{Reglas de oro.} (1) La call compensó \emph{valor}, no dio \emph{caja} en el peor momento (estilo prima). (2) El valor de la call antes del vencimiento es teórico (Black-76): no son liquidaciones de EEX. (3) El peor momento modelado (CZK~134 mil mill., $\theta$ = 25 \%) es un escenario; lo observado es que ČEZ llegó a CZK~195 mil mill. de depósitos. (4) No digan que ČEZ compró calls: usó futuros y forwards de venta. (5) Nunca justifiquen el nivel por lo que pasó después (sesgo retrospectivo).}}
+
+\section{DIEGO · Diapositivas 1--4 · La decisión y lo que ocurrió}
+
+\diap{Diap. 1: Portada}
+\decir: presenta al equipo y las dos preguntas: ¿funcionó la cobertura? y, más importante, ¿fue correcta la decisión?
+
+\diap{Diap. 2: La decisión de febrero de 2022 (no se cambia)}
+\decir
+\begin{itemize}
+\item Call europea ATM sobre el Cal-23: K = F0 = 156,43 EUR/MWh, vencimiento supuesto 12-dic-2022 (T = 0,8).
+\item 30 \% de los 22,3 TWh vendidos a plazo para 2023 (a 54,3 EUR/MWh): 6,69 TWh, 764 contratos.
+\item Prima teórica de 23,01 EUR/MWh: EUR 153,9 mill. (CZK 3.767 mill., 9,6 \% de la liquidez de referencia).
+\end{itemize}
+\saber: la call cubre la \emph{capa corta}, no a toda la empresa (ČEZ es larga neta). Punto de equilibrio: 179,44 EUR/MWh.
+
+\diap{Diap. 3: Datos y método}
+\decir
+\begin{itemize}
+\item Serie A: precios de liquidación de EEX del mismo Cal-23 (218 días). El archivo oficial de Energy-Charts coincide \emph{exactamente} con la serie de las entregas anteriores; y el 26-ago da 985 contra 984 publicado por ČEZ.
+\item Serie B: spot alemán y futuro del año siguiente hasta el 27-nov-2026; es contexto, no el mismo contrato.
+\item Cuatro estrategias, todas con las ventas heredadas: sin nueva call y call al 30, 70 y 100 \%.
+\end{itemize}
+\saber: el vencimiento real de la opción anual en EEX era el 8-dic-2022 (segundo jueves de diciembre; Release 0081b del 9-ene-2023). Mantenemos el 12-dic como base porque es el supuesto original; el 8-dic es la sensibilidad.
+
+\diap{Diap. 4: Qué ocurrió}
+\decir: el Cal-23 llegó a 985 EUR/MWh el 26-ago (+530 \%), cerró en 238,85 el 28-dic; la volatilidad realizada fue 82,4 \%, el doble de la usada para la prima; la caída máxima frente a F0 fue solo −6,8 \%.
+
+\paso{Paso a Andrey: «Ahora Andrey muestra cómo se comportó el precio en cada episodio y qué hizo cada estrategia».}
+
+\section{ANDREY · Diapositivas 5--8 · Estrés, estrategias, vencimiento y caja}
+
+\diap{Diap. 5: Episodios y escenarios ±30 \%}
+\decir
+\begin{itemize}
+\item Seis episodios: invasión, alza gradual, recortes de gas de junio, escalada al máximo (+233,6 \%), desplome tras el máximo (−54 \%) y normalización.
+\item El umbral +30 \% (203,36) se cruzó el 21-abr y el precio estuvo encima 174 de 218 días.
+\end{itemize}
+\saber: el punto clave sin sesgo retrospectivo: con $\sigma$ = 41,24 \% el propio modelo de febrero daba 18,5 \% de probabilidad de superar +30 \%; el escenario «extremo» no lo era. El máximo fue 6,3 desviaciones estándar.
+
+\diap{Diap. 6: Desempeño al vencimiento}
+\decir: pago de 194,47 EUR/MWh; neto de EUR 1.147,1 / 2.676,5 / 3.823,6 mill. (30/70/100 \%); cada nivel compensó exactamente su fracción de la pérdida de la capa corta (EUR −4.336,7 mill.).
+\saber
+\begin{itemize}
+\item Rentabilidad sobre la prima: 7,45 veces en los tres niveles (el pago es lineal en el volumen).
+\item Si la prima de mercado hubiera usado $\sigma$ de 60 días (39,93 EUR/MWh), el neto al 30 \% sería 1.033,9: el resultado no depende de la prima teórica.
+\end{itemize}
+
+\diap{Diap. 7: Vencimiento y 2023}
+\decir: con el vencimiento real de EEX (8-dic) el neto al 30 \% es 1.289,6; con el último día del futuro (28-dic), 397,5. Después del vencimiento la capa corta quedó sin la call, pero el spot de 2023 quedó bajo F0 los 12 meses (promedio 95,18): la ganancia vino del calendario.
+\saber: renovar exigía opciones trimestrales de 2023 (la del Q1 vencía el 15-dic-2022) cuyos precios no observamos; por eso no suponemos renovación.
+
+\diap{Diap. 8: Caja y peor momento}
+\decir
+\begin{itemize}
+\item $\theta$ (parte de las ventas que exige garantías en efectivo) no se publica: la calibramos con los depósitos reales de ČEZ y da 24 \%; usamos 25 \%. Con 100 \% saldrían CZK 537 mil mill., incompatible con lo observado.
+\item Peor momento modelado: 26-ago, CZK 134,4 mil mill. sin call; en estilo prima la call suma la prima y no aporta caja.
+\item En estilo futuro (existía en 2022), la call de 30 \% habría aportado CZK 133 mil mill. ese día y la necesidad máxima sería CZK 7,7 mil mill.
+\end{itemize}
+\saber: lo real: ČEZ llegó a CZK 195 mil mill. de depósitos, pagó casi CZK 50 mil mill. en horas y usó un préstamo estatal de EUR 3.000 mill. El nivel más exigente en liquidez fue el 100 \% (CZK 12,6 mil mill. de prima al inicio).
+
+\paso{Paso a Anthonny: «Con esto, Anthonny compara con lo que hizo ČEZ y responde si fue rentable y si fue correcta».}
+
+\section{ANTHONNY · Diapositivas 9--12 · ČEZ real, evaluación y recomendación}
+
+\diap{Diap. 9: Qué hizo ČEZ}
+\decir: ČEZ no usó calls; vendió a plazo (futuros y forwards en Alemania) y amplió la capa corta: 2023 vendido pasó de 26,4 a 35,9 TWh (75 \% a 117 EUR/MWh). Gestionó la liquidez con préstamo estatal, líneas (de CZK 15,2 a 50,3 mil mill.), garantías bancarias y suspendiendo las ventas en bolsa en agosto.
+\saber: en 2023 vendió 43,5 TWh a 126 EUR/MWh realizados (spot: 95,18), pagó CZK 30,1 mil mill. de impuesto extraordinario y recuperó CZK 56,6 mil mill. de depósitos.
+
+\diap{Diap. 10: Propuesta frente a ČEZ}
+\decir: no son sustitutas. ČEZ fijó precios y pagó con liquidez; la call protegía valor con pérdida acotada pero, en estilo prima, no daba caja cuando hacía falta. Ninguna es superior en abstracto.
+
+\diap{Diap. 11: ¿Rentable? ¿Correcta?}
+\decir
+\begin{itemize}
+\item Rentable: sí (1.147,1; 1.289,6 con el vencimiento real; positiva con cualquier fecha y prima).
+\item Respondió al riesgo: en valoración sí; en liquidez solo en parte.
+\item 30 \%: defendible y ejecutable (6,9 \% de todas las opciones eléctricas de EEX en 2021), pero elegido con un criterio débil.
+\end{itemize}
+
+\diap{Diap. 12: Recomendación}
+\decir: se mantiene la call ATM por cerca del 30 \%, pero en estilo futuro (o con regla de venta), con vencimientos escalonados, estrés de ±2 desviaciones estándar ($\approx$ +100 \%), ejecución gradual y líneas comprometidas. Cierre: «una cobertura puede ganar dinero y aun así tener fallas de diseño».
+
+\section{Preguntas probables (5 minutos)}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{¿Por qué el vencimiento base es el 12-dic si EEX vencía el 8-dic?} No se cambia la decisión original (T = 0,8). El 8-dic está verificado en EEX y da +142,5 mill. más al 30 \%. (Respaldo B)
+\item \textbf{¿Por qué no usan volatilidad implícita?} No hay liquidaciones de opciones de EEX disponibles. Usamos tres $\sigma$ (41,24 \%, 60 días móvil y 82,4 \% realizada); la conclusión no cambia. (Informe, anexo B)
+\item \textbf{¿Cómo saben que los precios son reales?} Archivo de datos de Energy-Charts con fuente EEX y rótulo de precio de liquidación; coincide exactamente con nuestra serie y con los 984 EUR/MWh que publicó ČEZ.
+\item \textbf{¿Por qué $\theta$ = 25 \%?} Es la fracción que reproduce los cambios de depósitos publicados por ČEZ (24 \% en promedio). Con 100 \% el modelo pide CZK 537 mil mill. (Respaldo A)
+\item \textbf{¿Existía el estilo futuro en 2022?} Sí: ECC lo introdujo el 15-feb-2021 y la especificación de EEX de enero de 2023 lista ambos estilos para la opción anual alemana.
+\item \textbf{¿Entonces debieron cubrir el 100 \%?} No se puede concluir con información posterior: habría perdido EUR 513,1 mill. si el precio no subía, era el nivel más exigente en caja y equivalía al 23 \% de las opciones de EEX de 2021.
+\item \textbf{¿La call compensó pérdidas reales?} Compensó la pérdida de valoración al vencimiento; como el spot de 2023 quedó bajo F0, la capa corta no tuvo pérdida final: la ganancia vino del calendario.
+\item \textbf{¿Y si el precio hubiera bajado?} La call vencía sin valor (−153,9 mill. al 30 \%) y la capa corta ganaba; la generación no vendida sí perdía: eso lo cubriría una put (segunda entrega).
+\item \textbf{¿Por qué no vender futuros?} Al 26-ago un futuro vendido sobre 6,69 TWh habría exigido $\approx$ EUR 5.543 mill. de margen de variación y $\approx$ 3.295 de margen inicial (BIS: hasta 50 \% del contrato): $\approx$ CZK 218 mil mill. (Respaldo C)
+\item \textbf{¿Qué riesgos quedaron sin cubrir?} El 70 \% de la capa corta, las ventas de 2024 (−1.504,2 mill.), el tiempo entre el vencimiento y la entrega, y el regulatorio (ČEZ pagó CZK 40,1 mil mill. en 2023 en impuesto extraordinario y gravamen).
+\end{enumerate}
+
+\section{Cifras para tener a mano}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\toprule
+Cal-23: decisión / máximo (26-ago) / último día (28-dic) & 156,43 / 985,00 / 238,85 EUR/MWh\\
+Neto de la call 30 \% (12-dic / 8-dic / 28-dic) & 1.147,1 / 1.289,6 / 397,5 EUR mill.\\
+Neto con la repo observada (30 \%) & CZK 27,7 mil mill.\\
+Peor momento modelado ($\theta$ = 25 \%): sin call / estilo futuro 30 \% & CZK 134,4 / 7,7 mil mill.\\
+Depósitos de margen de ČEZ: máximo / 30-dic-2022 / 13-mar-2023 & CZK 195 / 76 / 32 mil mill.\\
+Spot alemán 2023 (promedio) / precio realizado por ČEZ & 95,18 / 126 EUR/MWh\\
+Volatilidad: decisión / 60 días al corte / realizada & 41,24 / 72,39 / 82,4 \%\\
+\bottomrule
+\end{tabularx}
+
+\end{document}

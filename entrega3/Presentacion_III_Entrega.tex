@@ -1,0 +1,464 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{csquotes}
+\graphicspath{{figuras/}}
+
+% ---------- Paleta (la misma de las entregas anteriores) ----------
+\definecolor{cezblue}{HTML}{12304D}
+\definecolor{cezteal}{HTML}{1E7A93}
+\definecolor{cezamber}{HTML}{2B8059}
+\definecolor{cezred}{HTML}{9E3347}
+\definecolor{cezgray}{HTML}{56667A}
+\definecolor{cezlight}{HTML}{EAF2F3}
+\definecolor{cezink}{HTML}{1B2B38}
+\definecolor{cezgrid}{HTML}{D2DFE2}
+
+% ---------- Estilo Beamer ----------
+\setbeamercolor{normal text}{fg=cezink,bg=white}
+\setbeamercolor{structure}{fg=cezblue}
+\setbeamercolor{frametitle}{fg=cezblue}
+\setbeamercolor{itemize item}{fg=cezteal}
+\setbeamercolor{itemize subitem}{fg=cezteal}
+\setbeamercolor{enumerate item}{fg=cezteal}
+\setbeamercolor{title}{fg=cezblue}
+\setbeamercolor{subtitle}{fg=cezteal}
+\setbeamercolor{author}{fg=cezink}
+\setbeamercolor{institute}{fg=cezgray}
+\setbeamercolor{date}{fg=cezgray}
+\setbeamercolor{block title}{fg=white,bg=cezblue}
+\setbeamercolor{block body}{fg=cezink,bg=cezlight}
+\setbeamercolor{block title alerted}{fg=white,bg=cezred}
+\setbeamercolor{block body alerted}{fg=cezink,bg=cezred!8}
+\setbeamercolor{block title example}{fg=white,bg=cezteal}
+\setbeamercolor{block body example}{fg=cezink,bg=cezteal!8}
+\setbeamercolor{alerted text}{fg=cezred}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}[circle]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamerfont{frametitle}{size=\fontsize{12.5}{14.5}\selectfont,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \vskip2.5mm
+  \begin{minipage}[t]{\textwidth}\raggedright
+    \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle
+  \end{minipage}\par
+  \vskip0.8mm
+  {\color{cezteal}\rule{\textwidth}{0.6pt}}%
+}
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{%
+    \hspace{8mm}{\tiny\color{cezgray}\v{C}EZ, a. s. \,|\, Impacto posterior e informe final \,|\, Decisión: 23-feb-2022}\hfill
+    {\tiny\color{cezgray}\insertframenumber}\hspace{8mm}}%
+  \vskip3mm}
+
+% ---------- Macros ----------
+\newcommand{\fuente}[1]{\vfill{\raggedright\tiny\color{cezgray}Fuente: #1\par}}
+\newcommand{\kpi}[3][3.2cm]{\begin{tikzpicture}\node[fill=cezlight,rounded corners=3pt,
+  text width=#1,inner sep=3pt,align=center]{{\large\bfseries\color{cezblue}#2}\\[-1pt]
+  {\scriptsize\color{cezgray}#3}};\end{tikzpicture}}
+\newcommand{\pc}{\ifmmode\,\mbox{\char37}\else\,\char37\fi}
+
+\title{¿Funcionó la cobertura de \v{C}EZ y fue correcta la decisión?}
+\subtitle{Impacto posterior e informe final --- Entregable 3}
+\author{Anthonny Flores Rojas \and Andrey González Bastos \and Diego Vega Víquez}
+\institute{Escuela de Matemáticas, Universidad de Costa Rica\\
+  Valoración de Instrumentos Financieros (CA0308) --- Prof. Daniel Vargas Carrillo}
+\date{30 de noviembre de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{1. La decisión de febrero de 2022 (lo que no se cambia)}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\footnotesize
+\begin{itemize}
+\item Comprar una \textbf{call europea ATM} sobre el futuro alemán base \textbf{Cal-23}: $K=F_0=156{,}43$ EUR/MWh, vencimiento supuesto en dic-2022 ($T=0{,}8$).
+\item Objetivo: compensar la \textbf{capa financiera corta} (22,3 TWh de 2023 vendidos a 54,3 EUR/MWh), que pierde valor y exige garantías cuando el precio sube.
+\item Nivel elegido: \textbf{30\pc} (6,69 TWh, 764 contratos), el único con holgura de liquidez ante $+30\pc$.
+\item Black-76 con $\sigma=41{,}24\pc$: prima de 23,01 EUR/MWh.
+\end{itemize}
+\vspace{1mm}
+\begin{block}{Dos preguntas, respondidas por separado}
+\footnotesize ¿Fue \textbf{rentable}? (resultado con datos reales)\\
+¿Fue \textbf{correcta}? (calidad con lo que se sabía el 23-feb-2022)
+\end{block}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering
+\kpi[4.6cm]{EUR 153,9 mill.}{prima total (CZK 3.767 mill.)}\\[2mm]
+\kpi[4.6cm]{9,6\pc}{de la liquidez de referencia (CZK 39,4 mil mill.)}\\[2mm]
+\kpi[4.6cm]{179,44 EUR/MWh}{punto de equilibrio de la call}
+\end{column}
+\end{columns}
+\fuente{Informe y Excel de la segunda entrega (hojas E2\_ del Excel de esta entrega).}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{2. Datos y método: qué se observa y qué se modela}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Observado}
+\begin{itemize}
+\item \textbf{Serie A}: precios de liquidación de EEX del Cal-23, 23-feb a 28-dic-2022 (218 datos); el archivo oficial coincide \textbf{exactamente} con la serie de las entregas 1 y 2.
+\item Contraste con precios publicados por \v{C}EZ: 984 frente a 985 EUR/MWh el 26-ago.
+\item \textbf{Serie B} (contexto): spot DE-LU y futuros anuales hasta el 27-nov-2026.
+\item \v{C}EZ: coberturas, depósitos de margen, liquidez y resultados (2021--2023); reglas y volúmenes de EEX; márgenes según el BIS.
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Modelado e hipotético}
+\begin{itemize}
+\item Cuatro estrategias con las \textbf{ventas heredadas}: sin nueva call, 30\pc, 70\pc y 100\pc.
+\item Vencimiento base: \textbf{12-dic-2022}. Sensibilidad: \textbf{8-dic} (vencimiento real de la opción, verificado en EEX) y 28-dic (último día del futuro).
+\item Valor de la call antes del vencimiento: \textbf{teórico} (Black-76) con tres volatilidades; no hay liquidaciones de opciones.
+\item Caja: opción \textbf{estilo prima} o \textbf{estilo futuro} (ambos en EEX en 2022); márgenes heredados $=\theta\times$ cambio de valor de las ventas.
+\end{itemize}
+\end{column}
+\end{columns}
+\fuente{Excel de la tercera entrega: hojas PARAMETROS, DATOS\_REALES, CONTEXTO y CONTROL (40 validaciones en OK); EEX, Contract Specifications, Release 0081b (9-ene-2023).}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{3. Qué ocurrió: el riesgo cubierto se materializó, y en grande}
+\begin{columns}[T]
+\begin{column}{0.64\textwidth}
+\includegraphics[width=\linewidth]{excel_grafico_1.png}
+\end{column}
+\begin{column}{0.34\textwidth}
+\centering
+\kpi[4.2cm]{985 EUR/MWh}{máximo, 26-ago-2022 ($+530\pc$)}\\[1.5mm]
+\kpi[4.2cm]{82,4\pc}{$\sigma$ realizada (el doble de 41,24\pc)}\\[1.5mm]
+\kpi[4.2cm]{238,85 EUR/MWh}{último día, 28-dic ($-76\pc$ desde el máximo)}\\[1.5mm]
+\kpi[4.2cm]{$-6{,}8\pc$}{caída máxima frente a $F_0$: la baja nunca llegó}
+\end{column}
+\end{columns}
+\fuente{Excel, hojas DATOS\_REALES y VOLATILIDAD; gráfico 1 de GRAFICOS.}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{4. Episodios de estrés y los escenarios de $\pm30\pc$}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Episodio (2022) & Variación & $\sigma$ anual\\
+\midrule
+Invasión de Ucrania (23-feb a 8-mar) & $+19{,}6\pc$ & 156\pc\\
+Alza gradual (8-mar a 10-jun) & $+20{,}4\pc$ & 41\pc\\
+Recortes de gas (10 a 30-jun) & $+31{,}1\pc$ & 45\pc\\
+Escalada al máximo (30-jun a 26-ago) & $+233{,}6\pc$ & 93\pc\\
+Desplome e intervención UE (26-ago a 30-sep) & $-54{,}0\pc$ & 130\pc\\
+Normalización (30-sep a 28-dic) & $-47{,}3\pc$ & 57\pc\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}\small
+\item $+30\pc$ (203 EUR/MWh) se superó el \textbf{21-abr}; 174 de 218 días por encima.
+\item El máximo fue de \textbf{6,3 desviaciones estándar} del modelo de la decisión.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\includegraphics[width=\linewidth]{excel_grafico_6.png}
+\begin{alertblock}{Lectura sin sesgo retrospectivo}
+\small Con $\sigma=41{,}24\pc$, el propio modelo daba \textbf{18,5\pc} de probabilidad a superar $+30\pc$: el escenario \enquote{extremo} no lo era ni en febrero.
+\end{alertblock}
+\end{column}
+\end{columns}
+\fuente{Excel, hoja VOLATILIDAD (secciones A, B y E); rendimientos logarítmicos.}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{5. Desempeño de las cuatro estrategias al vencimiento (12-dic-2022)}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+EUR mill. & Sin call & 30\pc & 70\pc & 100\pc\\
+\midrule
+Prima pagada & -- & 153,9 & 359,2 & 513,1\\
+Pago (194,47/MWh) & -- & 1.301,0 & 3.035,7 & 4.336,7\\
+\textbf{Neto del derivado} & 0,0 & \textbf{1.147,1} & \textbf{2.676,5} & \textbf{3.823,6}\\
+Capa corta 2023 & $-4.336{,}7$ & $-4.336{,}7$ & $-4.336{,}7$ & $-4.336{,}7$\\
+Conjunto & $-4.336{,}7$ & $-3.189{,}6$ & $-1.660{,}2$ & $-513{,}1$\\
+Pérdida compensada (bruta) & -- & 30\pc & 70\pc & 100\pc\\
+Neta de prima & -- & 26,5\pc & 61,7\pc & 88,2\pc\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item Con $K=F_0$, cada nivel compensó \textbf{exactamente} su fracción; al 100\pc{} la pérdida quedó acotada a la prima.
+\item Resultado neto = \textbf{7,45 veces la prima} en los tres niveles.
+\item Con prima al $\sigma$ de 60 días (39,93/MWh): neto al 30\pc{} de \textbf{1.033,9}.
+\end{itemize}
+\end{column}
+\begin{column}{0.36\textwidth}
+\includegraphics[width=\linewidth]{excel_grafico_3.png}
+\end{column}
+\end{columns}
+\fuente{Excel, hoja COBERTURAS (secciones A y B).}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{6. Vencimiento y exposición de 2023: la ganancia vino del calendario}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\linewidth]{excel_grafico_2.png}
+{\tiny\color{cezgray}Capa corta + call, cambio de valor diario (EUR mill.; valor teórico de la call).}
+\end{column}
+\begin{column}{0.50\textwidth}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Neto, EUR mill. & Cal-23 & 30\pc & 100\pc\\
+\midrule
+Base, 12-dic & 350,90 & 1.147,1 & 3.823,6\\
+Real de EEX, 8-dic & 372,20 & 1.289,6 & 4.298,6\\
+Último día del futuro, 28-dic & 238,85 & 397,5 & 1.324,9\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item La protección terminó el 8-dic-2022; las ventas de 2023 se liquidaron mes a mes.
+\item Spot alemán \textbf{bajo $F_0$ los 12 meses} de 2023 (promedio 95,18): capa corta $+1.365{,}9$ mill. frente a la decisión.
+\item El pago de la call no se revirtió. Renovar exigía opciones trimestrales (Q1-23: 15-dic-2022) sin precios observados.
+\end{itemize}
+\end{column}
+\end{columns}
+\fuente{Excel, hojas BACKTEST, COBERTURAS (secciones C y D) y CONTEXTO.}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{7. Caja y peor momento de liquidez: valoración $\neq$ efectivo}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\includegraphics[width=\linewidth]{excel_grafico_4.png}
+{\tiny\color{cezgray}Necesidad acumulada de caja con $\theta=25\pc$ (CZK mill.).}
+\end{column}
+\begin{column}{0.48\textwidth}
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+CZK mil mill., $\theta=25\pc$ & Máximo & Fecha\\
+\midrule
+Sin nueva call & 134,4 & 26-ago\\
+Call 30\pc{}, estilo prima & 138,2 & 26-ago\\
+Call 100\pc{}, estilo prima & 146,9 & 26-ago\\
+\textbf{Call 30\pc{}, estilo futuro} & \textbf{7,7} & 12-dic\\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\begin{itemize}\scriptsize
+\item $\theta\approx24\pc$ calibrado con los depósitos reales de \v{C}EZ ($\theta=100\pc$ daría CZK 537 mil mill.).
+\item Estilo prima: la call \textbf{solo consumió caja} (prima en feb., pago en dic.). El nivel más exigente fue el de 100\pc.
+\item Estilo futuro: la call de 30\pc{} habría aportado \textbf{CZK 133 mil mill.} el 26-ago.
+\item \textbf{Real}: \v{C}EZ llegó a CZK 195 mil mill. de depósitos y pagó casi CZK 50 mil mill. en horas.
+\end{itemize}
+\end{column}
+\end{columns}
+\fuente{Excel, hojas LIQUIDEZ y CEZ\_REAL; \v{C}EZ, resultados 2022, diap. 18. El máximo modelado es un escenario, no el peor momento histórico.}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{8. Qué hizo \v{C}EZ en realidad}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Corte & 2023 (TWh) & Precio & Cubierto\\
+\midrule
+30-sep-2021 (decisión) & 22,3 & 54,3 & 49\pc\\
+31-dic-2021 & 26,4 & 61,5 & 58\pc\\
+30-jun-2022 & 33,0 & 90,5 & 70\pc\\
+31-dic-2022 & 35,9 & 117,0 & 75\pc\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}\scriptsize
+\item Instrumentos: \textbf{futuros y forwards de venta} en Alemania. No hay evidencia de calls para cubrir la generación.
+\item Amplió la capa corta: \textbf{+9,5 TWh} de 2023 durante 2022, a precios implícitos de unos 156 a 371 EUR/MWh.
+\item 2023 observado: 43,5 TWh a \textbf{EUR 126/MWh} realizados (spot: 95,18); impuesto extraordinario de CZK 30,1 mil mill.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Gestión de la liquidez}
+\scriptsize
+\begin{itemize}
+\item 1T: limitó las coberturas con margen; 2T: compensación multilateral.
+\item Jul: préstamo estatal de \textbf{EUR 3.000 mill.}, usado por completo en agosto.
+\item Ago: suspendió las ventas en bolsa.
+\item Líneas comprometidas de CZK 15,2 a 50,3 mil mill.; garantías bancarias; bonos y Schuldschein; dividendo diferido.
+\item 1T 2023: reanudó las ventas con límites ligados a los precios.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\fuente{\v{C}EZ: presentaciones de resultados 3T 2021 a 2023 e Informe anual 2022 (notas 17.2 y 18.3, pp. 20, 83, 110 y 111). Excel, hoja CEZ\_REAL.}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{9. Propuesta académica frente a la estrategia real}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}p{2.0cm}XX@{}}
+\toprule
+Criterio & Propuesta académica & Estrategia real de \v{C}EZ\\
+\midrule
+Instrumento & Call europea comprada sobre el Cal-23 (ATM) & Futuros y forwards de venta (bolsa y OTC con CSA)\\
+Riesgo protegido & Pérdida de valoración de la capa corta 2023 & Precio de la generación (capa larga), que crea la capa corta\\
+Volumen & 6,69 TWh (30\pc{} de 22,3 TWh) & 2023 vendido: de 26,4 a 35,9 TWh (75\pc{} de la entrega)\\
+Horizonte & Hasta dic-2022 & Rodante de 3 a 4 años (hasta 2027 a fines de 2023), liquidada con la entrega\\
+Costo & Prima de EUR 153,9 mill. & Sin prima; costo financiero de depósitos de hasta CZK 195 mil mill.\\
+Liquidez & 9,6\pc{} de la liquidez al inicio; sin márgenes & Préstamo estatal, más líneas de crédito y garantías bancarias\\
+Limitaciones & Paga al vencimiento (estilo prima); vence antes de la entrega & Concentró el riesgo de liquidez; requirió apoyo estatal\\
+\bottomrule
+\end{tabularx}
+\vspace{1mm}
+\footnotesize No son sustitutas: \v{C}EZ redujo el riesgo de precio a costa de la liquidez; la call en estilo prima preservaba la liquidez al inicio, pero no la generaba cuando hacía falta.
+\fuente{Excel, hoja COMPARACION; Giannozzi y Kirilova (2026); Culp y Miller (1995).}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{10. ¿Fue rentable? ¿Fue correcta?}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{1. ¿Fue rentable? Sí}
+\small Neto de EUR \textbf{1.147,1 mill.} al 30\pc{} (1.289,6 con el vencimiento real de EEX; CZK 27,7 mil mill. tras la repo observada); positivo en todos los niveles, fechas y primas consideradas.
+\end{exampleblock}
+\begin{exampleblock}{2. ¿Respondió al riesgo? En parte}
+\small En valoración, sí: compensó el 30\pc{} exacto. En liquidez, no: en estilo prima no dio caja el 26-ago y venció antes de la entrega.
+\end{exampleblock}
+\end{column}
+\begin{column}{0.50\textwidth}
+\begin{block}{3. ¿Fue adecuado el 30\pc? Defendible, con un criterio débil}
+\small Costo moderado y tamaño ejecutable (6,69 TWh = 6,9\pc{} de las opciones eléctricas de EEX en 2021). Pero se eligió por la holgura ante $+30\pc$, un escenario probable según el propio modelo, y la caja la dominaban los márgenes heredados.
+\end{block}
+\begin{alertblock}{Sesgo retrospectivo que se evita}
+\small El 100\pc{} habría ganado más, pero habría perdido EUR 513,1 mill. si el precio no subía: no prueba que debiera elegirse.
+\end{alertblock}
+\end{column}
+\end{columns}
+\fuente{Excel, hojas COBERTURAS, LIQUIDEZ y VOLATILIDAD.}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{11. Recomendación final: se mantiene, con matices}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\footnotesize
+Mantener la call ATM sobre el Cal-23 por \textbf{cerca del 30\pc} de la capa corta, pero:
+\begin{enumerate}
+\item \textbf{Estilo futuro} (o una regla previa de venta parcial), para que la ganancia llegue como caja cuando se exigen los márgenes.
+\item \textbf{Vencimientos escalonados} hasta la entrega de 2023.
+\item \textbf{Estrés acorde con la volatilidad}: escenarios de dos desviaciones estándar (cerca de $+100\pc$), no solo de $\pm30\pc$.
+\item \textbf{Ejecución gradual}, por el tamaño del mercado de opciones de EEX.
+\item \textbf{Líneas de crédito comprometidas} como complemento, como hizo \v{C}EZ.
+\end{enumerate}
+\end{column}
+\begin{column}{0.40\textwidth}
+\begin{block}{Mensaje}
+\small Una cobertura puede ganar dinero y aun así tener fallas de diseño. Esta fue \textbf{rentable y razonable}, pero no resolvía bien el problema de \textbf{liquidez} que la motivó.
+\end{block}
+\vspace{2mm}
+\kpi[4.4cm]{7,45$\times$}{resultado neto sobre la prima}\\[1.5mm]
+\kpi[4.4cm]{CZK 134 mil mill.}{peor necesidad de caja modelada ($\theta=25\pc$)}
+\end{column}
+\end{columns}
+\fuente{Informe de la tercera entrega, secciones 7 y 8.}
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{Respaldo A. Calibración de $\theta$ con los depósitos reales}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\includegraphics[width=\linewidth]{excel_grafico_5.png}
+\end{column}
+\begin{column}{0.46\textwidth}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Ventana (2022) & $\Delta$ depósitos & $\theta$ impl.\\
+\midrule
+30-jun a 26-ago & $+132$ & 29,7\pc\\
+2-ago a 26-ago & $+106$ & 28,0\pc\\
+26-ago a 30-sep & $-46$ & 13,4\pc\\
+26-ago a 30-dic & $-119$ & 25,6\pc\\
+\midrule
+Promedio (cartera E2) & & \textbf{24,2\pc}\\
+Promedio (cartera publicada) & & 15,8\pc\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}\scriptsize
+\item Depósitos en CZK mil millones. $\theta$ no es contractual: refleja umbrales OTC, compensación, garantías bancarias y reducción de posiciones.
+\end{itemize}
+\end{column}
+\end{columns}
+\fuente{Excel, hoja LIQUIDEZ (sección D) y CEZ\_REAL (sección B).}
+\end{frame}
+
+\begin{frame}{Respaldo B. Inconsistencias de parámetros y liquidación de 2023}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\scriptsize
+\begin{tabular}{@{}p{3.9cm}r@{}}
+\toprule
+Parámetro de la decisión & Efecto\\
+\midrule
+Ventas 2023: 22,3 frente a 26,4 TWh reales (publicado el 15-mar-2022) & $-797{,}3$ EUR mill.\\
+Vencimiento 12-dic frente a 8-dic (real de EEX) & $+142{,}5$ EUR mill.\\
+Prima con $\sigma$ de 60 días (39,93/MWh) & $-113{,}2$ EUR mill.\\
+Repo de 4,50\pc{} frente a la observada (hasta 7\pc) & $-52{,}4$ CZK mill.\\
+$\sigma$ 41,24\pc{} frente a 82,4\pc{} realizada & 2,0 veces\\
+Régimen de la opción \enquote{por verificar} & ambos existían\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+
+\scriptsize Escenario base intacto; las diferencias se cuantifican en COBERTURAS (secciones E y F).
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\linewidth]{excel_grafico_10.png}
+{\tiny\color{cezgray}Spot alemán mensual de 2023 frente a $F_0$, $F_T$ y el precio pactado de las ventas: todos los meses quedaron bajo $F_0$.}
+\end{column}
+\end{columns}
+\fuente{Excel, hojas COBERTURAS y EXPOSICION.}
+\end{frame}
+
+\begin{frame}{Respaldo C. Márgenes del mercado, futuros y serie actualizada}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\scriptsize
+\begin{itemize}
+\item \textbf{Márgenes en EEX} (BIS, 2023): el margen inicial de la electricidad alemana pasó de $\approx10\pc$ del valor del contrato (2021) a $\approx50\pc$ (2022); llamadas diarias de variación de hasta EUR 9.000 mill.
+\item \textbf{Futuro vendido} sobre 6,69 TWh (descartado en E2), al 26-ago: EUR 5.543 mill. de margen de variación + EUR 3.295 mill. de margen inicial $\approx$ \textbf{CZK 218 mil mill.} (ilustrativo).
+\item \textbf{Factibilidad}: opciones eléctricas de EEX: 96,9 TWh en 2021 y 40,8 TWh en 2022; la call de 30\pc{} era el 6,9\pc{} del volumen de 2021.
+\item \textbf{Apoyo público} en varios países (p. ej., EUR 19.000 mill. a Uniper); \v{C}EZ, préstamo de EUR 3.000 mill.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\linewidth]{excel_grafico_9.png}
+{\tiny\color{cezgray}Serie B (no es el Cal-23): spot DE-LU y futuro anual del año siguiente, promedios mensuales hasta el 27-nov-2026.}
+\end{column}
+\end{columns}
+\fuente{BIS Bulletin 77 (2023); EEX Group Volume Reports 2021 y 2022; Excel, hojas LIQUIDEZ (sección F), PARAMETROS (sección F) y CONTEXTO.}
+\end{frame}
+
+\end{document}

@@ -387,7 +387,7 @@ Se comparan dos opciones europeas compradas sobre el Cal-23. Cada una responde a
         \midrule
             Capa que protege & Financiera corta; liquidez ante alzas & Económica neta larga & Vendido: capa larga. Comprado: deshace la venta\\
             Paga si el precio & Sube sobre $K$ & Baja bajo $K$ & Simétrico\\
-            Costo inicial & Prima & Prima (igual con $K=F$, $r=0$) & Sin prima; margen inicial\\
+            Costo inicial & Prima & Prima (igual con $K=F$) & Sin prima; margen inicial\\
             Pérdida máxima & La prima & La prima & Ilimitada\\
             Garantías & Ninguna tras la prima (estilo prima) & Ninguna tras la prima & Margen inicial y de variación diario\\
             Caja ante un alza & No agrega salidas; compensa al vencimiento & No agrega salidas ni compensa & Vendido: nuevas llamadas de margen\\
@@ -395,7 +395,7 @@ Se comparan dos opciones europeas compradas sobre el Cal-23. Cada una responde a
     \end{tabular}
 \end{table}
 
-Con $K=F$ y $r=0$ ambas opciones cuestan lo mismo por MWh (Sección~\ref{sec:val}), de modo que la elección no depende del precio sino del riesgo que se prioriza. Se elige la call porque el riesgo central identificado es de liquidez y proviene de las posiciones cortas existentes: ante un alza de 30\pc{}, las ventas de 2023 pierden EUR~1.046,5 millones de valor, y la call, sobre ese mismo volumen, paga exactamente esa cifra al vencimiento, mientras que la put vence sin valor (hoja \textsc{comparacion}). La put, en cambio, cubriría una caída que no genera llamadas de margen sobre las ventas existentes.
+Con $K=F$ ambas opciones cuestan lo mismo por MWh (Sección~\ref{sec:val}), de modo que la elección no depende del precio sino del riesgo que se prioriza. Se elige la call porque el riesgo central identificado es de liquidez y proviene de las posiciones cortas existentes: ante un alza de 30\pc{}, las ventas de 2023 pierden EUR~1.046,5 millones de valor, y la call, sobre ese mismo volumen, paga exactamente esa cifra al vencimiento, mientras que la put vence sin valor (hoja \textsc{comparacion}). La put, en cambio, cubriría una caída que no genera llamadas de margen sobre las ventas existentes.
 
 Dos precisiones acotan el argumento. Primero, la call compensa el \emph{resultado económico}, no el calendario de caja: no elimina las llamadas de margen. Que su valor esté disponible para atenderlas depende del régimen de liquidación (si la opción se liquida a diario como un futuro o solo paga la prima al inicio \cite{eccm,ecc46}), de que pueda venderse antes del vencimiento y de la oportunidad de los flujos. Segundo, ČEZ es larga neta, por lo que la call no reduce su riesgo económico total: es una cobertura de la capa corta. Los futuros se descartan por el canal de liquidez: vender futuros sobre 6,69~TWh exigiría, con el margen de referencia de 17,1\pc{} del nocional, EUR~179 millones de margen inicial y EUR~314 millones de margen de variación ante un alza de 30\pc{} (hoja \textsc{liquidez}), es decir, agravaría la presión sobre la caja; comprarlos equivaldría a deshacer la venta y cristalizar una pérdida de EUR~2.277 millones (hoja \textsc{exposicion}).
 
@@ -409,7 +409,7 @@ P=e^{-rT}\left[K\,N(-d_2)-F\,N(-d_1)\right],\label{eq:b76}
 \begin{equation*}
 d_1=\frac{\ln(F/K)+\tfrac{1}{2}\sigma^{2}T}{\sigma\sqrt{T}},\qquad d_2=d_1-\sigma\sqrt{T},
 \end{equation*}
-donde $F$ es el precio del futuro, $K$ el precio de ejercicio, $T$ el tiempo al vencimiento en años, $r$ la tasa de descuento, $\sigma$ la volatilidad anual y $N(\cdot)$ la distribución normal estándar acumulada. Los parámetros son $F=K=156{,}43$~EUR/MWh (strike ATM), $T=0{,}8$ años y $r=0$, coherente con la tasa de política del BCE en el corte. La volatilidad principal es la histórica anualizada del Cal-23 con todo el historial disponible (295 rendimientos logarítmicos diarios, 41,24\pc{}); las ventanas de 126 y 60 días (57,18\pc{} y 72,39\pc{}) se usan como sensibilidad, porque la volatilidad casi se duplica al acortar la ventana (hoja \textsc{datos\_mercado}).
+donde $F$ es el precio del futuro, $K$ el precio de ejercicio, $T$ el tiempo al vencimiento en años, $r$ la tasa de descuento, $\sigma$ la volatilidad anual y $N(\cdot)$ la distribución normal estándar acumulada. Los parámetros son $F=K=156{,}43$~EUR/MWh (strike ATM), $T=0{,}8$ años y $r=-0{,}66\pc{}$ (tasa continua). La tasa es el rendimiento cero cupón en euros al plazo de la opción al 23 de febrero de 2022, obtenido del precio de referencia de EUR~100,538 por cada 100 de valor nominal de la \emph{Bundesschatzanweisung} sin cupón con vencimiento el 15 de diciembre de 2022 \cite{bundesbank2022}: con un plazo residual de 295 días (0,81 años), $r=\ln(100/100{,}538)\big/(295/365)=-0{,}664\pc{}$, coherente con el rendimiento efectivo anual de $-0{,}67\pc{}$ que publica el Bundesbank para ese bono (hoja \textsc{parametros}). Se usa un bono sin cupón del Estado alemán porque su rendimiento es directamente la tasa cero cupón del plazo que exige el descuento de Black-76, en euros y a la fecha de valoración, y no una tasa de política monetaria, que es de corto plazo y no corresponde al vencimiento de la opción. Es una aproximación: el rendimiento de un bono público incorpora una prima de seguridad y liquidez frente a una curva de swaps, pero el efecto sobre las primas es pequeño, pues cada 0,10 puntos porcentuales de $r$ cambian la prima en unos EUR~0,02/MWh. La volatilidad principal es la histórica anualizada del Cal-23 con todo el historial disponible (295 rendimientos logarítmicos diarios, 41,24\pc{}); las ventanas de 126 y 60 días (57,18\pc{} y 72,39\pc{}) se usan como sensibilidad, porque la volatilidad casi se duplica al acortar la ventana (hoja \textsc{datos\_mercado}).
 
 
 \begin{table}[H]
@@ -423,11 +423,11 @@ donde $F$ es el precio del futuro, $K$ el precio de ejercicio, $T$ el tiempo al 
         \midrule
         Volatilidad anual & 41,24\pc{} & 57,18\pc{} & 72,39\pc{}\\
         $d_1=-d_2$ & 0,1844 & 0,2557 & 0,3238\\
-        Prima de la call (EUR/MWh) & 22,89 & 31,57 & 39,71\\
-        Prima de la put (EUR/MWh) & 22,89 & 31,57 & 39,71\\
-        Prima / $F$ & 14,6\pc{} & 20,2\pc{} & 25,4\pc{}\\
+        Prima de la call (EUR/MWh) & 23,01 & 31,74 & 39,93\\
+        Prima de la put (EUR/MWh) & 23,01 & 31,74 & 39,93\\
+        Prima / $F$ & 14,7\pc{} & 20,3\pc{} & 25,5\pc{}\\
         Punto de equilibrio de la call (EUR/MWh)
-            & 179,32 & 188,00 & 196,14\\
+            & 179,44 & 188,17 & 196,36\\
         \bottomrule
     \end{tabular}
 
@@ -439,7 +439,7 @@ donde $F$ es el precio del futuro, $K$ el precio de ejercicio, $T$ el tiempo al 
 \end{table}
 
 
-La igualdad de primas es la paridad put-call, $C-P=e^{-rT}(F-K)=0$, que el Excel emplea como control de valoración. Las primas son estimaciones teóricas con volatilidad histórica, no cotizaciones observadas de EEX: no se dispuso de precios de liquidación ni de volatilidad implícita de las opciones al corte. La incertidumbre es material, pues cada punto porcentual de volatilidad mueve la prima unos EUR~0,55/MWh y el rango entre estimadores va de EUR~22,89 a 39,71/MWh.
+La igualdad de primas es la paridad put-call, $C-P=e^{-rT}(F-K)=0$, que el Excel emplea como control de valoración, incluida una verificación con un strike distinto de $F$ en la que $C-P$ coincide con $e^{-rT}(F-K)$. Las primas son estimaciones teóricas con volatilidad histórica, no cotizaciones observadas de EEX: no se dispuso de precios de liquidación ni de volatilidad implícita de las opciones al corte. La incertidumbre es material, pues cada punto porcentual de volatilidad mueve la prima unos EUR~0,55/MWh y el rango entre estimadores va de EUR~23,01 a 39,93/MWh.
 
 \section{Diseño y elección del nivel de cobertura}
 
@@ -455,18 +455,18 @@ La base de la cobertura es la capa financiera corta de 2023 (22,3~TWh), que es e
         Volumen cubierto (TWh) & 6,69 & 15,61 & 22,30\\
         Contratos operables & 764 & 1.782 & 2.546\\
         Nocional (EUR mill.) & 1.046,5 & 2.441,9 & 3.488,4\\
-        Prima total (EUR mill.) & 153,1 & 357,3 & 510,4\\
-        Prima total (CZK mill.) & 3.747 & 8.744 & 12.492\\
-        Prima / liquidez de referencia & 9,5\pc{} & 22,2\pc{} & 31,7\pc{}\\
+        Prima total (EUR mill.) & 153,9 & 359,2 & 513,1\\
+        Prima total (CZK mill.) & 3.767 & 8.791 & 12.558\\
+        Prima / liquidez de referencia & 9,6\pc{} & 22,3\pc{} & 31,9\pc{}\\
         Pago ante $+30\pc{}$ / pérdida de la capa corta 2023 & 30\pc{} & 70\pc{} & 100\pc{}\\
-        Holgura de liquidez ante $+30\pc{}$ (CZK mil mill.) & 1,86 & $-3{,}14$ & $-6{,}89$\\
+        Holgura de liquidez ante $+30\pc{}$ (CZK mil mill.) & 1,84 & $-3{,}19$ & $-6{,}95$\\
     \bottomrule
     \end{tabular}
 \end{table}
 
-El criterio de decisión es el costo fijo inicial de la prima y su efecto sobre la liquidez. La prueba es la siguiente: ante un alza de 30\pc{}, si todas las ventas de 2023 y 2024 exigen garantías en efectivo ($\theta=100\pc{}$), el margen de variación heredado consume CZK~33,82 mil millones y deja una holgura de CZK~5,60 mil millones sobre la liquidez de referencia. La prima se paga al inicio y reduce esa holgura en su totalidad. Con el nivel de 30\pc{} la holgura sigue siendo positiva (CZK~1,86 mil millones); con 70\pc{} y 100\pc{} se vuelve negativa. Dicho de otro modo, la holgura financia como máximo una prima equivalente al 45\pc{} de la base ($5{,}60/12{,}49$), de modo que, entre los tres niveles evaluados, solo el de 30\pc{} es compatible con la liquidez en el escenario de estrés.
+El criterio de decisión es el costo fijo inicial de la prima y su efecto sobre la liquidez. La prueba es la siguiente: ante un alza de 30\pc{}, si todas las ventas de 2023 y 2024 exigen garantías en efectivo ($\theta=100\pc{}$), el margen de variación heredado consume CZK~33,82 mil millones y deja una holgura de CZK~5,60 mil millones sobre la liquidez de referencia. La prima se paga al inicio y reduce esa holgura en su totalidad. Con el nivel de 30\pc{} la holgura sigue siendo positiva (CZK~1,84 mil millones); con 70\pc{} y 100\pc{} se vuelve negativa. Dicho de otro modo, la holgura financia como máximo una prima equivalente al 45\pc{} de la base ($5{,}60/12{,}56$), de modo que, entre los tres niveles evaluados, solo el de 30\pc{} es compatible con la liquidez en el escenario de estrés.
 
-Aumentar la protección tiene un beneficio claro y un costo proporcional: cada diez puntos adicionales de cobertura compensan EUR~104,7 millones más de pérdida de la capa corta ante un alza de 30\pc{}, pero cuestan EUR~51,0 millones (CZK~1.249 millones) de prima cierta. El nivel de 100\pc{} neutraliza por completo la pérdida de valoración de las ventas de 2023 por encima de $K$, a cambio de comprometer casi un tercio de la liquidez antes de que ocurra movimiento alguno. Se recomienda, por tanto, el nivel de 30\pc{}: 6,69~TWh, 764 contratos y una prima de EUR~153,1 millones (CZK~3.747 millones). La recomendación es sensible a la volatilidad: con la ventana de 126 días la prima sube a EUR~211,2 millones y la holgura cae a CZK~0,43 mil millones; con la de 60 días (EUR~265,7 millones) sería negativa en CZK~0,90 mil millones.
+Aumentar la protección tiene un beneficio claro y un costo proporcional: cada diez puntos adicionales de cobertura compensan EUR~104,7 millones más de pérdida de la capa corta ante un alza de 30\pc{}, pero cuestan EUR~51,3 millones (CZK~1.256 millones) de prima cierta. El nivel de 100\pc{} neutraliza por completo la pérdida de valoración de las ventas de 2023 por encima de $K$, a cambio de comprometer casi un tercio de la liquidez antes de que ocurra movimiento alguno. Se recomienda, por tanto, el nivel de 30\pc{}: 6,69~TWh, 764 contratos y una prima de EUR~153,9 millones (CZK~3.767 millones). La recomendación es sensible a la volatilidad: con la ventana de 126 días la prima sube a EUR~212,4 millones y la holgura cae a CZK~0,41 mil millones; con la de 60 días (EUR~267,1 millones) sería negativa en CZK~0,93 mil millones.
 
 \section{Costo, liquidez, escenarios y recomendación}
 
@@ -475,7 +475,7 @@ El resultado neto por MWh de la call comprada es
 \begin{equation}
 \pi(F_T)=\max(F_T-K,\,0)-c,\label{eq:neto}
 \end{equation}
-con $c$ la prima. Se distinguen dos umbrales. La call tiene pago positivo cuando $F_T>K=156{,}43$; produce ganancia neta solo cuando $F_T>K+c=156{,}43+22{,}89=179{,}32$~EUR/MWh, es decir, tras un alza de 14,6\pc{} respecto del precio inicial (hoja \textsc{escenarios}). Por debajo del strike se pierde toda la prima; entre el strike y el punto de equilibrio el pago recupera parte de ella; por encima, la opción gana un euro por cada euro de alza. Con las volatilidades de sensibilidad el umbral sube a EUR~188,00 y 196,14/MWh ($+20{,}2\pc{}$ y $+25{,}4\pc{}$). Este es el equilibrio de la opción aislada, no el de la empresa: el resultado económico conjunto de 2023, $Q_TF_T+Q_h(K_s-F_T)+N\,\pi(F_T)$, con $Q_T=45{,}5$~TWh, $Q_h=22{,}3$~TWh, $K_s=54{,}3$ y $N$ el volumen cubierto, es positivo y creciente en todos los escenarios; la call lo reduce en el monto de la prima cuando el precio no supera el umbral y lo eleva por encima de él.
+con $c$ la prima. Se distinguen dos umbrales. La call tiene pago positivo cuando $F_T>K=156{,}43$; produce ganancia neta solo cuando $F_T>K+c=156{,}43+23{,}01=179{,}44$~EUR/MWh, es decir, tras un alza de 14,7\pc{} respecto del precio inicial (hoja \textsc{escenarios}). Por debajo del strike se pierde toda la prima; entre el strike y el punto de equilibrio el pago recupera parte de ella; por encima, la opción gana un euro por cada euro de alza. Con las volatilidades de sensibilidad el umbral sube a EUR~188,17 y 196,36/MWh ($+20{,}3\pc{}$ y $+25{,}5\pc{}$). Este es el equilibrio de la opción aislada, no el de la empresa: el resultado económico conjunto de 2023, $Q_TF_T+Q_h(K_s-F_T)+N\,\pi(F_T)$, con $Q_T=45{,}5$~TWh, $Q_h=22{,}3$~TWh, $K_s=54{,}3$ y $N$ el volumen cubierto, es positivo y creciente en todos los escenarios; la call lo reduce en el monto de la prima cuando el precio no supera el umbral y lo eleva por encima de él.
 
 \begin{table}[H]
     \centering\small
@@ -486,27 +486,27 @@ con $c$ la prima. Se distinguen dos umbrales. La call tiene pago positivo cuando
     \cmidrule(l){6-8}
         del precio & (EUR/MWh) & (cambio de valor) & de prima & de prima & Sin cobertura & Con call & Con put\\
     \midrule
-        $-30\pc{}$ & 109,50 & $+1.046{,}5$ & $-153{,}1$ & $+160{,}8$ & 3.751,3 & 3.598,2 & 3.912,2\\
-        $-20\pc{}$ & 125,14 & $+697{,}7$ & $-153{,}1$ & $+56{,}2$ & 4.114,2 & 3.961,1 & 4.170,4\\
-        $-10\pc{}$ & 140,79 & $+348{,}8$ & $-153{,}1$ & $-48{,}5$ & 4.477,1 & 4.324,0 & 4.428,7\\
-        $0\pc{}$ & 156,43 & 0,0 & $-153{,}1$ & $-153{,}1$ & 4.840,1 & 4.687,0 & 4.687,0\\
-        $+10\pc{}$ & 172,07 & $-348{,}8$ & $-48{,}5$ & $-153{,}1$ & 5.203,0 & 5.154,5 & 5.049,9\\
-        $+20\pc{}$ & 187,72 & $-697{,}7$ & $+56{,}2$ & $-153{,}1$ & 5.565,9 & 5.622,1 & 5.412,8\\
-        $+30\pc{}$ & 203,36 & $-1.046{,}5$ & $+160{,}8$ & $-153{,}1$ & 5.928,8 & 6.089,7 & 5.775,7\\
+        $-30\pc{}$ & 109,50 & $+1.046{,}5$ & $-153{,}9$ & $+160{,}0$ & 3.751,3 & 3.597,4 & 3.911,3\\
+        $-20\pc{}$ & 125,14 & $+697{,}7$ & $-153{,}9$ & $+55{,}4$ & 4.114,2 & 3.960,3 & 4.169,6\\
+        $-10\pc{}$ & 140,79 & $+348{,}8$ & $-153{,}9$ & $-49{,}3$ & 4.477,1 & 4.323,2 & 4.427,9\\
+        $0\pc{}$ & 156,43 & 0,0 & $-153{,}9$ & $-153{,}9$ & 4.840,1 & 4.686,1 & 4.686,1\\
+        $+10\pc{}$ & 172,07 & $-348{,}8$ & $-49{,}3$ & $-153{,}9$ & 5.203,0 & 5.153,7 & 5.049,1\\
+        $+20\pc{}$ & 187,72 & $-697{,}7$ & $+55{,}4$ & $-153{,}9$ & 5.565,9 & 5.621,3 & 5.412,0\\
+        $+30\pc{}$ & 203,36 & $-1.046{,}5$ & $+160{,}0$ & $-153{,}9$ & 5.928,8 & 6.088,8 & 5.774,9\\
     \bottomrule
     \end{tabular}
 \end{table}
 
 % \textbf{Escenarios.} 
-La Tabla~\ref{tab:esc} muestra que la call y la put son imágenes especulares. Ante un alza de 30\pc{} la call de 30\pc{} paga EUR~314,0 millones, que compensan el 30\pc{} de la pérdida de la capa corta y dejan una ganancia neta de EUR~160,8 millones; la put pierde su prima. Si el precio no sube, el costo de la protección es la prima completa (EUR~153,1 millones, 3,2\pc{} del resultado económico de 2023 sin cobertura). Con el nivel de 100\pc{} la pérdida de la capa corta quedaría acotada en EUR~510,4 millones, la prima, para cualquier alza.
+La Tabla~\ref{tab:esc} muestra que la call y la put son imágenes especulares. Ante un alza de 30\pc{} la call de 30\pc{} paga EUR~314,0 millones, que compensan el 30\pc{} de la pérdida de la capa corta y dejan una ganancia neta de EUR~160,0 millones; la put pierde su prima. Si el precio no sube, el costo de la protección es la prima completa (EUR~153,9 millones, 3,2\pc{} del resultado económico de 2023 sin cobertura). Con el nivel de 100\pc{} la pérdida de la capa corta quedaría acotada en EUR~513,1 millones, la prima, para cualquier alza.
 
 % \textbf{Costo, garantías y liquidez.} 
-Conviene separar tres conceptos que el Excel calcula por separado. La \emph{prima} es el único desembolso del comprador en el régimen estilo prima: CZK~3.747 millones al inicio, más unos CZK~135 millones de costo financiero hasta el vencimiento a la tasa repo de 4,50\pc{} \cite{cnb_2022} y EUR~16.725 de comisión de compensación; no se le atribuye margen inicial ni de variación, aunque el régimen vigente al corte no pudo verificarse. La \emph{ganancia económica} (EUR~160,8 millones ante $+30\pc{}$) se cobra al vencimiento. El \emph{efectivo disponible para garantías} durante la vida de la opción es nulo en ese régimen: la revalorización de la call tras un choque instantáneo de 30\pc{} (EUR~221,9 millones) solo se convierte en caja si la opción se vende o si se liquida a diario. Las llamadas de margen de las posiciones existentes subsisten íntegras: ante $+30\pc{}$ ascienden a EUR~1.381,8 millones para 2023 y 2024 con $\theta=100\pc{}$, y el pago de la call al vencimiento equivale al 22,7\pc{} de esa cifra. La pérdida económica y la salida de efectivo no coinciden ni en monto ni en fecha.
+Conviene separar tres conceptos que el Excel calcula por separado. La \emph{prima} es el único desembolso del comprador en el régimen estilo prima: CZK~3.767 millones al inicio, más unos CZK~136 millones de costo financiero hasta el vencimiento a la tasa repo de 4,50\pc{} \cite{cnb_2022} y EUR~16.725 de comisión de compensación; no se le atribuye margen inicial ni de variación, aunque el régimen vigente al corte no pudo verificarse. La \emph{ganancia económica} (EUR~160,0 millones ante $+30\pc{}$) se cobra al vencimiento. El \emph{efectivo disponible para garantías} durante la vida de la opción es nulo en ese régimen: la revalorización de la call tras un choque instantáneo de 30\pc{} (EUR~223,1 millones) solo se convierte en caja si la opción se vende o si se liquida a diario. Las llamadas de margen de las posiciones existentes subsisten íntegras: ante $+30\pc{}$ ascienden a EUR~1.381,8 millones para 2023 y 2024 con $\theta=100\pc{}$, y el pago de la call al vencimiento equivale al 22,7\pc{} de esa cifra. La pérdida económica y la salida de efectivo no coinciden ni en monto ni en fecha.
 
-Los resultados dependen de tres supuestos no observados. Con $\theta=50\pc{}$ la holgura con la call asciende a CZK~18,8 mil millones y los tres niveles serían financiables; si se añaden las ventas de 2022 pendientes de entrega (valoradas con el Cal-23 como cota inferior), la liquidez de referencia es insuficiente con $\theta=100\pc{}$ incluso sin nueva cobertura (CZK~$-30{,}9$ mil millones). El margen de 17,1\pc{} procede de un aviso de CME para el futuro mensual de electricidad alemana \cite{cme}: es una referencia fechada, no un margen histórico verificado de ECC. Y la liquidez es la de septiembre de 2021.
+Los resultados dependen de tres supuestos no observados. Con $\theta=50\pc{}$ la holgura con la call asciende a CZK~18,7 mil millones y los tres niveles serían financiables; si se añaden las ventas de 2022 pendientes de entrega (valoradas con el Cal-23 como cota inferior), la liquidez de referencia es insuficiente con $\theta=100\pc{}$ incluso sin nueva cobertura (CZK~$-30{,}9$ mil millones). El margen de 17,1\pc{} procede de un aviso de CME para el futuro mensual de electricidad alemana \cite{cme}: es una referencia fechada, no un margen histórico verificado de ECC. Y la liquidez es la de septiembre de 2021.
 
 % \textbf{Recomendación.} 
-Se habría comprado una \emph{call europea ATM sobre el futuro Cal-23} ($K=156{,}43$~EUR/MWh, vencimiento supuesto en diciembre de 2022) para proteger la capa financiera corta de 2023, con un nivel de cobertura de 30\pc{} de sus 22,3~TWh: 6,69~TWh, 764 contratos, a una prima estimada de EUR~22,89/MWh, es decir, EUR~153,1 millones (CZK~3.747 millones, 9,5\pc{} de la liquidez de referencia). La opción genera ganancias netas a partir de EUR~179,32/MWh. Se prefiere a la put porque el riesgo priorizado es el que describen Giannozzi y Kirilova \cite{GIANNOZZI2026107700}: una cobertura económicamente razonable que drena liquidez cuando el precio sube. La call es el único de los instrumentos comparados que paga en ese escenario sin crear nuevas llamadas de margen, y el nivel de 30\pc{} es el único de los tres que conserva holgura de liquidez en el estrés. Sus límites son tres: la prima es teórica y la recomendación no resiste la volatilidad de 60 días; la call compensa al vencimiento y no elimina las llamadas de margen; y aumenta la exposición neta al alza de una empresa que ya es larga, por lo que deja sin protección la caída del precio de la generación no vendida.
+Se habría comprado una \emph{call europea ATM sobre el futuro Cal-23} ($K=156{,}43$~EUR/MWh, vencimiento supuesto en diciembre de 2022) para proteger la capa financiera corta de 2023, con un nivel de cobertura de 30\pc{} de sus 22,3~TWh: 6,69~TWh, 764 contratos, a una prima estimada de EUR~23,01/MWh, es decir, EUR~153,9 millones (CZK~3.767 millones, 9,6\pc{} de la liquidez de referencia). La opción genera ganancias netas a partir de EUR~179,44/MWh. Se prefiere a la put porque el riesgo priorizado es el que describen Giannozzi y Kirilova \cite{GIANNOZZI2026107700}: una cobertura económicamente razonable que drena liquidez cuando el precio sube. La call es el único de los instrumentos comparados que paga en ese escenario sin crear nuevas llamadas de margen, y el nivel de 30\pc{} es el único de los tres que conserva holgura de liquidez en el estrés. Sus límites son tres: la prima es teórica y la recomendación no resiste la volatilidad de 60 días; la call compensa al vencimiento y no elimina las llamadas de margen; y aumenta la exposición neta al alza de una empresa que ya es larga, por lo que deja sin protección la caída del precio de la generación no vendida.
 
 \clearpage
   \printbibliography[title={Referencias bibliográficas}]
@@ -529,7 +529,7 @@ Se habría comprado una \emph{call europea ATM sobre el futuro Cal-23} ($K=156{,
 \centering
 \includegraphics[width=0.495\textwidth]{images/grafico_1.png}\hfill
 \includegraphics[width=0.495\textwidth]{images/grafico_2.png}
-\caption{Pago por MWh al vencimiento de la call y de la put compradas ($K=156{,}43$; prima de EUR~22,89/MWh con la volatilidad principal). Fuente: Excel auditable, hoja \textsc{graficos}.}\label{fig:pagos}
+\caption{Pago por MWh al vencimiento de la call y de la put compradas ($K=156{,}43$; prima de EUR~23,01/MWh con la volatilidad principal). Fuente: Excel auditable, hoja \textsc{graficos}.}\label{fig:pagos}
 \end{figure}
 
 \subsection*{B. Resultados por escenario}
@@ -561,11 +561,11 @@ Ventas heredadas & $\theta$ & Consumo & Sin nueva & \multicolumn{3}{c}{Call o pu
 \cmidrule(lr){5-7}\cmidrule(l){8-9}
 incluidas & & heredado & cobertura & 30\pc{} & 70\pc{} & 100\pc{} & 30\pc{} & 100\pc{}\\
 \midrule
-2023 & 100\pc{} & 25,61 & 13,81 & 10,06 & 5,07 & 1,32 & 1,74 & $-26{,}44$\\
-2023 y 2024 & 100\pc{} & 33,82 & 5,60 & 1,86 & $-3{,}14$ & $-6{,}89$ & $-6{,}47$ & $-34{,}64$\\
-2023 y 2024 & 50\pc{} & 16,91 & 22,51 & 18,77 & 13,77 & 10,02 & 10,44 & $-17{,}73$\\
-2023, 2024 y 2022 & 100\pc{} & 70,32 & $-30{,}90$ & $-34{,}65$ & $-39{,}64$ & $-43{,}39$ & $-42{,}97$ & $-71{,}15$\\
-2023, 2024 y 2022 & 50\pc{} & 35,16 & 4,26 & 0,51 & $-4{,}48$ & $-8{,}23$ & $-7{,}81$ & $-35{,}98$\\
+2023 & 100\pc{} & 25,61 & 13,81 & 10,04 & 5,02 & 1,25 & 1,74 & $-26{,}44$\\
+2023 y 2024 & 100\pc{} & 33,82 & 5,60 & 1,84 & $-3{,}19$ & $-6{,}95$ & $-6{,}47$ & $-34{,}64$\\
+2023 y 2024 & 50\pc{} & 16,91 & 22,51 & 18,75 & 13,72 & 9,96 & 10,44 & $-17{,}73$\\
+2023, 2024 y 2022 & 100\pc{} & 70,32 & $-30{,}90$ & $-34{,}67$ & $-39{,}69$ & $-43{,}46$ & $-42{,}97$ & $-71{,}15$\\
+2023, 2024 y 2022 & 50\pc{} & 35,16 & 4,26 & 0,49 & $-4{,}53$ & $-8{,}30$ & $-7{,}81$ & $-35{,}98$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -577,9 +577,9 @@ incluidas & & heredado & cobertura & 30\pc{} & 70\pc{} & 100\pc{} & 30\pc{} & 10
 \toprule
 Nivel de cobertura & $\sigma=41{,}24\pc{}$ & $\sigma=57{,}18\pc{}$ & $\sigma=72{,}39\pc{}$\\
 \midrule
-30\pc{} (6,69 TWh) & 153,1 & 211,2 & 265,7\\
-70\pc{} (15,61 TWh) & 357,3 & 492,9 & 619,9\\
-100\pc{} (22,30 TWh) & 510,4 & 704,1 & 885,6\\
+30\pc{} (6,69 TWh) & 153,9 & 212,4 & 267,1\\
+70\pc{} (15,61 TWh) & 359,2 & 495,5 & 623,2\\
+100\pc{} (22,30 TWh) & 513,1 & 707,8 & 890,3\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -591,10 +591,10 @@ Nivel de cobertura & $\sigma=41{,}24\pc{}$ & $\sigma=57{,}18\pc{}$ & $\sigma=72{
 \toprule
 $K/F$ & 41,24\pc{} & 57,18\pc{} & 72,39\pc{} & $T$ (años) & 41,24\pc{} & 57,18\pc{} & 72,39\pc{}\\
 \midrule
-90\pc{} & 30,43 & 38,44 & 46,03 & 0,25 & 12,84 & 17,78 & 22,47\\
-100\pc{} & 22,89 & 31,57 & 39,71 & 0,50 & 18,13 & 25,06 & 31,60\\
-110\pc{} & 17,00 & 25,89 & 34,31 & 0,80 & 22,89 & 31,57 & 39,71\\
-120\pc{} & 12,50 & 21,22 & 29,70 & 1,00 & 25,55 & 35,21 & 44,21\\
+90\pc{} & 30,60 & 38,64 & 46,28 & 0,25 & 12,87 & 17,81 & 22,50\\
+100\pc{} & 23,01 & 31,74 & 39,93 & 0,50 & 18,19 & 25,15 & 31,71\\
+110\pc{} & 17,09 & 26,03 & 34,50 & 0,80 & 23,01 & 31,74 & 39,93\\
+120\pc{} & 12,57 & 21,33 & 29,86 & 1,00 & 25,72 & 35,44 & 44,51\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -606,9 +606,9 @@ $K/F$ & 41,24\pc{} & 57,18\pc{} & 72,39\pc{} & $T$ (años) & 41,24\pc{} & 57,18\
 \toprule
 Categoría & Elementos\\
 \midrule
-Observado & Precio del Cal-23 y del Cal-24 al corte; ventas a plazo de 2022 a 2024 (volúmenes y precios); efectivo y líneas de crédito al 30-sep-2021; tipo de cambio; tasa repo; aviso de margen de CME.\\
-Estimación propia & Volatilidad histórica; primas Black-76; contratos, nocionales y primas totales; margen de 17,1\pc{} del nocional; resultados por escenario y holguras de liquidez.\\
-Supuesto o pendiente & $T=0{,}8$ años y $r=0$; $\theta$; régimen de liquidación de la opción; margen de ECC; precios de mercado de 2022; liquidez y porcentaje vendido en febrero de 2022; cotizaciones de opciones de EEX.\\
+Observado & Precio del Cal-23 y del Cal-24 al corte; ventas a plazo de 2022 a 2024 (volúmenes y precios); efectivo y líneas de crédito al 30-sep-2021; tipo de cambio; tasa repo; aviso de margen de CME; precio de referencia y rendimiento del bono alemán sin cupón con vencimiento el 15-dic-2022 (Bundesbank).\\
+Estimación propia & Volatilidad histórica; primas Black-76; tasa continua $r$ derivada del precio del bono; contratos, nocionales y primas totales; margen de 17,1\pc{} del nocional; resultados por escenario y holguras de liquidez.\\
+Supuesto o pendiente & $T=0{,}8$ años; $\theta$; régimen de liquidación de la opción; margen de ECC; precios de mercado de 2022; liquidez y porcentaje vendido en febrero de 2022; cotizaciones de opciones de EEX.\\
 \bottomrule
 \end{tabular}
 \end{table}
